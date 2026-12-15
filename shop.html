@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shop | Re-loved</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-md sticky-top site-nav" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Re-loved</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html#contact">Contact us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-head">
+        <div class="container">
+            <h1>Shop</h1>
+            <p>Every piece is checked, cleaned and priced fairly.</p>
+        </div>
+    </header>
+
+    <main id="main" class="py-5">
+        <div class="container">
+            <section aria-label="Filters" class="mb-4">
+                <div class="row g-3 align-items-end mb-3">
+                    <div class="col-md-5">
+                        <label for="search" class="form-label">Search</label>
+                        <input type="search" id="search" class="form-control" placeholder="Jacket, dress, boots...">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="sort" class="form-label">Sort by</label>
+                        <select id="sort" class="form-select">
+                            <option value="default" selected>Default</option>
+                            <option value="price-asc">Price: low to high</option>
+                            <option value="price-desc">Price: high to low</option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="button" id="favOnly" class="btn btn-fav w-100" aria-pressed="false">Saved items only</button>
+                    </div>
+                </div>
+                <div id="filters" class="d-flex flex-wrap gap-2" role="group" aria-label="Filter by category"></div>
+            </section>
+
+            <p id="result-count" class="fw-bold" aria-live="polite"></p>
+
+            <section aria-label="Items">
+                <div class="row g-4" id="products"></div>
+                <div id="empty-state" class="text-center py-5 d-none">
+                    <p class="h5">No items match your filters.</p>
+                    <button type="button" id="resetFilters" class="btn btn-main">Clear filters</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="modalTitle"></h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="since mb-1" id="modalCategory"></p>
+                    <p id="modalDesc"></p>
+                    <dl class="row mb-0">
+                        <dt class="col-5">Size</dt>
+                        <dd class="col-7" id="modalSize"></dd>
+                        <dt class="col-5">Condition</dt>
+                        <dd class="col-7" id="modalCondition"></dd>
+                        <dt class="col-5">Price</dt>
+                        <dd class="col-7 fw-bold" id="modalPrice"></dd>
+                    </dl>
+                </div>
+                <div class="modal-footer">
+                    <p class="me-auto mb-0 small">Visit us in Almaty to try it on.</p>
+                    <button type="button" class="btn btn-main" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h2 class="h5">Re-loved</h2>
+                    <p class="mb-0">Second-hand clothing in Almaty, since 2026.</p>
+                </div>
+                <div class="col-md-4 ms-md-auto">
+                    <h2 class="h5">Contact</h2>
+                    <p class="mb-1">Address: Almaty, Kazakhstan</p>
+                    <p class="mb-1">Phone: <a href="tel:+77000000000">+7 700 000 00 00</a></p>
+                    <p class="mb-0">Email: <a href="mailto:hello@reloved.kz">hello@reloved.kz</a></p>
+                </div>
+            </div>
+            <hr />
+            <p class="text-center small mb-0">CSE6624 | BEGIMAI_YERLAN | 080418654025 | 8</p>
+        </div>
+    </footer>
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
