@@ -107,23 +107,6 @@ the repository folder or an extracted ZIP.
 └── screenshots/
 ```
 
-## Screenshots
-
-Screenshots for the pre-defense checklist should be placed in the
-[`screenshots/`](screenshots/) folder:
-
-- VS Code project view
-- Mobile layout
-- JavaScript shop/filter feature
-- Form validation and success state
-
-No screenshot files are currently present in the repository.
-
-## AI tools
-
-GitHub Copilot was used to prepare this README and review the existing project
-files. The student is responsible for understanding and being able to explain
-every file, feature and JavaScript function during the defense.
 
 ## Technology stack
 
@@ -132,5 +115,3 @@ every file, feature and JavaScript function during the defense.
 - Bootstrap 5
 - Vanilla JavaScript
 - Browser `localStorage`
-
-No React, Vue, Angular, Node.js, databases or site-builder stack is used.
