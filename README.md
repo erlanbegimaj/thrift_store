@@ -39,6 +39,7 @@ CSE6624 | BEGIMAI_YERLAN | 080418654025 | 8
 
 ## Features
 
+
 - Semantic HTML structure with `<header>`, `<nav>`, `<main>`, `<section>`,
   `<article>` and `<footer>`
 - Responsive layout for mobile and desktop using Bootstrap 5, CSS Flexbox and
