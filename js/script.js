@@ -257,11 +257,23 @@
     box.classList.remove("d-none");
   }
 
+  function getAlertBox(form, id, className, role) {
+    let box = document.getElementById(id);
+    if (!box) {
+      box = document.createElement("div");
+      box.id = id;
+      box.className = className;
+      box.setAttribute("role", role);
+      form.before(box);
+    }
+    return box;
+  }
+
   function initContactForm() {
     const form = document.getElementById("contactForm");
     if (!form) return;
-    const success = document.getElementById("formSuccess");
-    const failure = document.getElementById("formError");
+    const success = getAlertBox(form, "formSuccess", "alert alert-success d-none", "status");
+    const failure = getAlertBox(form, "formError", "alert alert-danger d-none", "alert");
     const button = form.querySelector('button[type="submit"]');
 
     form.addEventListener("submit", async function (event) {
