@@ -111,8 +111,4 @@ the repository folder or an extracted ZIP.
 
 ## Technology stack
 
-- HTML5
-- CSS3
-- Bootstrap 5
-- Vanilla JavaScript
-- Browser `localStorage`
+HTML5, CSS3, Bootstrap 5, JavaScript, Git, GitHub Pages
