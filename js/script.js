@@ -249,24 +249,69 @@
     render();
   }
 
+  const WEB3FORMS_KEY = "dedd2bd1-1d48-46e7-9df3-51e30ea7c2ff";
+  const WEB3FORMS_URL = "https://api.web3forms.com/submit";
+
+  function showMessage(box, text) {
+    box.textContent = text;
+    box.classList.remove("d-none");
+  }
+
   function initContactForm() {
     const form = document.getElementById("contactForm");
     if (!form) return;
     const success = document.getElementById("formSuccess");
+    const failure = document.getElementById("formError");
+    const button = form.querySelector('button[type="submit"]');
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
       event.preventDefault();
+      success.classList.add("d-none");
+      failure.classList.add("d-none");
+
       if (!form.checkValidity()) {
         form.classList.add("was-validated");
-        success.classList.add("d-none");
         const firstInvalid = form.querySelector(":invalid");
         if (firstInvalid) firstInvalid.focus();
         return;
       }
-      form.reset();
-      form.classList.remove("was-validated");
-      success.classList.remove("d-none");
-      success.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      const topic = document.getElementById("topic").value;
+      const payload = {
+        access_key: WEB3FORMS_KEY,
+        subject: "Re-loved: " + topic,
+        from_name: "Re-loved website",
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        topic: topic,
+        message: document.getElementById("message").value.trim()
+      };
+
+      button.disabled = true;
+      button.textContent = "Sending...";
+
+      try {
+        const response = await fetch(WEB3FORMS_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          form.reset();
+          form.classList.remove("was-validated");
+          showMessage(success, "Thank you! Your message has been sent. We will reply soon.");
+          success.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else {
+          showMessage(failure, "The message was not sent: " + (result.message || "please try again."));
+        }
+      } catch (error) {
+        showMessage(failure, "Network error. Check your connection and try again.");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Send message";
+      }
     });
   }
 
