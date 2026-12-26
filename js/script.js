@@ -115,6 +115,28 @@
       return list;
     }
 
+    function createPlaceholder(product) {
+      const box = document.createElement("div");
+      box.className = "product-thumb";
+      box.textContent = product.category;
+      box.setAttribute("role", "img");
+      box.setAttribute("aria-label", product.name);
+      return box;
+    }
+
+    function createThumb(product) {
+      if (!product.img) return createPlaceholder(product);
+      const img = document.createElement("img");
+      img.className = "product-img";
+      img.src = product.img;
+      img.alt = product.name;
+      img.loading = "lazy";
+      img.addEventListener("error", function () {
+        img.replaceWith(createPlaceholder(product));
+      });
+      return img;
+    }
+
     function createCard(product) {
       const col = document.createElement("div");
       col.className = "col-sm-6 col-lg-4";
@@ -122,11 +144,7 @@
       const card = document.createElement("article");
       card.className = "product-card";
 
-      const thumb = document.createElement("div");
-      thumb.className = "product-thumb";
-      thumb.textContent = product.category;
-      thumb.setAttribute("role", "img");
-      thumb.setAttribute("aria-label", product.name);
+      const thumb = createThumb(product);
 
       const body = document.createElement("div");
       body.className = "product-body";
