@@ -131,13 +131,13 @@
                 <div class="row justify-content-center">
                     <div class="col-md-8 col-lg-6">
                         <div id="formSuccess" class="alert alert-success d-none" role="status">Thank you! Your message has been sent. We will reply soon.</div>
-                        <form id="contactForm" class="needs-validation" novalidate>
+                        <form id="contactForm" class="needs-validation" novalidate action="https://api.web3forms.com/submit" method="POST">
                             <div class="mb-3">
                                 <label for="name" class="form-label">Name</label>
                                 <input type="text" class="form-control" id="name" placeholder="Your name" required minlength="2">
                                 <div class="invalid-feedback">Enter your name (at least 2 characters).</div>
                             </div>
-
+                            <input type="hidden" name="access_key" value="dedd2bd1-1d48-46e7-9df3-51e30ea7c2ff">
                             <div class="mb-3">
                                 <label for="email" class="form-label">Email</label>
                                 <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
